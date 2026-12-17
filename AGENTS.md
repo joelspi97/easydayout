@@ -27,6 +27,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Engineering standards
 
+- For UI work, consult the mockups, palette and design guide in `docs/private/design/` when available.
 - Before proposing or editing code, read the current implementation and nearby UI, hooks, utilities and API patterns. For each ticket requirement, identify what needs to change and how to verify it.
 - Check the component index if one exists. Search by behaviour as well as by name before adding a component, hook, utility or service. Read the likely matches and their callers, then reuse an implementation that meets the requirement.
 - Limit the change to what the task requires. Leave unrelated bugs, restructuring, modernisation and formatting alone. Follow the architecture, conventions and instructions for the part of the application you are changing.
