@@ -20,6 +20,20 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Linting
+
+Run `pnpm run lint` from the repository root to check application code and tests.
+Both use the Next.js Core Web Vitals and TypeScript presets.
+
+Two additional keyboard accessibility checks run on `.jsx` and `.tsx` files, including tests.
+Both report errors.
+
+- `jsx-a11y/click-events-have-key-events` flags click handlers on non-interactive elements without a corresponding keyboard handler. Prefer a native `<button>` for actions.
+- `jsx-a11y/tabindex-no-positive` rejects positive `tabIndex` values because they override the natural tab order.
+
+The presets exclude `.next/`, `out/`, `build/` and `next-env.d.ts`.
+EasyDayOut also excludes `coverage/` because Jest generates JavaScript there for its HTML reports.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

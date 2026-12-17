@@ -21,12 +21,13 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Technology stack
 
 - The application uses Next.js 16 with the App Router in `src/app`, React 19, TypeScript and Turbopack.
-- Tailwind CSS 4 handles styling. ESLint uses the Next.js Core Web Vitals and TypeScript presets.
+- Tailwind CSS 4 handles styling. ESLint uses the Next.js Core Web Vitals and TypeScript presets. In JSX and TSX, ESLint flags positive `tabIndex` values and click handlers on non-interactive elements without keyboard handlers as errors.
 - Jest runs tests in jsdom. React Testing Library exercises components and jest-dom provides DOM assertions.
 - Use pnpm for packages and scripts. Keep this file up to date whenever the project adopts a technology or changes its coding standards.
 
 ## Engineering standards
 
+- If a task is solely about gathering information to help the developer make a technical decision, save the findings in `docs/private/`.
 - Before proposing or editing code, read the current implementation and nearby UI, hooks, utilities and API patterns. For each ticket requirement, identify what needs to change and how to verify it.
 - Check the component index if one exists. Search by behaviour as well as by name before adding a component, hook, utility or service. Read the likely matches and their callers, then reuse an implementation that meets the requirement.
 - Limit the change to what the task requires. Leave unrelated bugs, restructuring, modernisation and formatting alone. Follow the architecture, conventions and instructions for the part of the application you are changing.
@@ -59,7 +60,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Notion tasks
 
-- Use Notion MCP only for Easy Day Out tasks. Create or update tasks only on explicit request.
+- Use Notion MCP only for Easy Day Out tasks.
+- When you start work on a Notion task, set its status to `In progress` without asking for confirmation. Create tasks or make other updates only on explicit request.
 - For Notion requests, look up the database URL under "Notion backlog conventions" in `docs/private/easydayout-context.md`. If the file or URL is missing, ask the developer for the URL. No private files are required for development.
 - Check that database for duplicates before creating a task. Include a clear title, description and testable acceptance criteria.
 - Keep source code, technical documentation and implementation plans in this repository. Never save memories, conversations or source code to Notion.
