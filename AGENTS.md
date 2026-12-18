@@ -18,6 +18,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
+## Application plan
+
+When available, read the [EasyDayOut app plan](docs/private/app-plan.md) before planning or implementing a feature. It defines the MVP scope, user journeys, saved-plan lifecycle and API limits. Keep it current when product decisions change. The private docs are optional in checkouts that omit them.
+
 ## Technology stack
 
 - The application uses Next.js 16 with the App Router in `src/app`, React 19, TypeScript and Turbopack.
