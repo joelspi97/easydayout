@@ -22,6 +22,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 When available, read the [EasyDayOut app plan](docs/private/app-plan.md) before planning or implementing a feature. It defines the MVP scope, user journeys, saved-plan lifecycle and API limits. Keep it current when product decisions change. The private docs are optional in checkouts that omit them.
 
+Read the [Google Maps data-use review](docs/private/google-maps-data-use.md) before planning, implementing, testing or reviewing Google Maps Platform work. This includes Places, photos, routes, map displays and links, plus changes to how AI, sign-in, saved trips or logs handle itinerary data. If the file is absent, check Google's current terms and API policies. Keep Maps content out of OpenAI and use original fixtures for unresolved venue selection, ordering and scheduling checks.
+
+Use the [placeholder image guide](docs/placeholder-images.md) for the saved plan `coverCategory` mapping and itinerary photo fallbacks. Keep the guide in sync with changes to categories or image filenames.
+
 ## Technology stack
 
 - The application uses Next.js 16 with the App Router in `src/app`, React 19, TypeScript and Turbopack.
