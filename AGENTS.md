@@ -22,7 +22,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 When available, read the [EasyDayOut app plan](docs/private/app-plan.md) before planning or implementing a feature. It defines the MVP scope, user journeys, saved-plan lifecycle and API limits. Keep it current when product decisions change. The private docs are optional in checkouts that omit them.
 
-The Sydney MVP uses Geoapify for discovery, place details, walking times, routes and tiles. Leaflet renders the map. Follow [Geoapify's attribution requirements](https://www.geoapify.com/terms-and-conditions/) for Geoapify and OpenStreetMap, including list-only views. Keep Google sign-in through Supabase and the external Open in Google Maps link independent of the map provider.
+Sydney is the only city. The textarea toolbar includes an optional Suburb dropdown. Default to **Any suburb** and allow the prompt to narrow the area. Ask for clarification if the locations conflict. Keep discovery and replacements inside the resolved area.
+
+The Sydney MVP uses Geoapify for discovery, place details, walking times, routes and tiles. Leaflet renders the map. When available, read the [Sydney coverage and attribution review](docs/private/geoapify-sydney.md) for area filters, place IDs, missing fields and credits. Follow [Geoapify's attribution requirements](https://www.geoapify.com/terms-and-conditions/) for Geoapify and OpenStreetMap, including list-only views. Keep Google sign-in through Supabase and the external Open in Google Maps link independent of the map provider.
 
 Use one structured OpenAI call per generation for the plan and all activity explanations. Keep provider responses out of OpenAI and raw prompts out of Geoapify. Select venues and check schedules in the backend. Reuse explanations on swaps and reopens. Use original fixtures for automated tests.
 
@@ -58,6 +60,7 @@ Use the [placeholder image guide](docs/placeholder-images.md) for saved covers a
 
 - Never install dependencies, including those already listed in the project, without the developer's explicit permission.
 - Never perform any Git operation without the developer's explicit permission. This includes read-only commands, staging, commits and pushes.
+- Before starting a task, create and switch to `feature/<task-number>` (e.g. `feature/123`). Reuse the branch if it already exists. Ask for the task number if unknown. The developer explicitly authorises creating and switching to this branch.
 
 ## Package management and security
 
