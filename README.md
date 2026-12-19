@@ -1,4 +1,9 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EasyDayOut
+
+EasyDayOut is a Sydney walking itinerary planner in development with Next.js.
+The app uses one OpenAI request to outline a day and explain each
+activity. The backend selects venues and checks walking times and opening
+hours using Geoapify. Leaflet displays the route on Geoapify tiles.
 
 ## Getting Started
 

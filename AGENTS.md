@@ -22,9 +22,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 When available, read the [EasyDayOut app plan](docs/private/app-plan.md) before planning or implementing a feature. It defines the MVP scope, user journeys, saved-plan lifecycle and API limits. Keep it current when product decisions change. The private docs are optional in checkouts that omit them.
 
-Read the [Google Maps data-use review](docs/private/google-maps-data-use.md) before planning, implementing, testing or reviewing Google Maps Platform work. This includes Places, photos, routes, map displays and links, plus changes to how AI, sign-in, saved trips or logs handle itinerary data. If the file is absent, check Google's current terms and API policies. Keep Maps content out of OpenAI and use original fixtures for unresolved venue selection, ordering and scheduling checks.
+The Sydney MVP uses Geoapify for discovery, place details, walking times, routes and tiles. Leaflet renders the map. Follow [Geoapify's attribution requirements](https://www.geoapify.com/terms-and-conditions/) for Geoapify and OpenStreetMap, including list-only views. Keep Google sign-in through Supabase and the external Open in Google Maps link independent of the map provider.
 
-Use the [placeholder image guide](docs/placeholder-images.md) for the saved plan `coverCategory` mapping and itinerary photo fallbacks. Keep the guide in sync with changes to categories or image filenames.
+Use one structured OpenAI call per generation for the plan and all activity explanations. Keep provider responses out of OpenAI and raw prompts out of Geoapify. Select venues and check schedules in the backend. Reuse explanations on swaps and reopens. Use original fixtures for automated tests.
+
+Use the [placeholder image guide](docs/placeholder-images.md) for saved covers and every itinerary stop. Never fetch venue photos. Keep the guide in sync with changes to categories or image filenames.
 
 ## Technology stack
 

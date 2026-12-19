@@ -6,16 +6,16 @@ For example, `CAFE` uses `/images/placeholders/cafe-and-coffee.png`.
 
 ## Saved plans
 
-OpenAI assigns each intended activity an app category before any Places
-request. Validate the categories on the server. Keep the first activity's
+OpenAI assigns each intended activity an app category in the single
+planning response. Validate categories before Geoapify discovery. Keep the first activity's
 category in memory as `coverCategory` and persist it only on **Save plan**.
 Replacing a venue for the same activity preserves the cover. If the first
 activity changes, use its independently assigned category on the next save.
 
 On `/my-trips`, look up the saved value in this table. Use `SYDNEY` for
 missing or unknown values, even if a later stop matches. Never derive the
-saved value from Google data. Loading, scrolling, refreshing and prefetching
-the grid must make zero Google or OpenAI requests.
+saved value from venue data. Loading, scrolling, refreshing and prefetching
+the grid must make zero Geoapify or OpenAI requests.
 
 | `coverCategory` | Activity | File |
 | --- | --- | --- |
@@ -40,8 +40,14 @@ the grid must make zero Google or OpenAI requests.
 
 ## Itinerary details
 
-For a stop without an available photo, use the same local artwork and
-label it as representative. Match the current response's `primaryType`
-first, then look for a supported match in `types`. Fall back to `SYDNEY`.
-These Google fields are for the active detail view only. Never save them
-or a derived image key, or use them to overwrite the plan cover.
+Use a local image for every stop in development and production. Label it
+as representative and ignore external image URLs and Wikimedia references.
+
+1. Match the most specific supported entry in the venue's [Geoapify categories](https://apidocs.geoapify.com/docs/places/).
+   For example, prefer `catering.cafe.ice_cream` → `DESSERTS` over
+   `catering.cafe` → `CAFE`. Map `entertainment.museum` to `ART_AND_CULTURE`.
+2. If no entry matches, use the planned activity category.
+3. If neither matches, use `SYDNEY`.
+
+Repeat this lookup when a venue changes. Keep it separate from the saved
+plan's `coverCategory`. Neither lookup needs an extra API call.
