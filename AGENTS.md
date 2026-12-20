@@ -33,16 +33,17 @@ Use the [placeholder image guide](docs/placeholder-images.md) for saved covers a
 ## Technology stack
 
 - The application uses Next.js 16 with the App Router in `src/app`, React 19, TypeScript and Turbopack.
-- Tailwind CSS 4 handles styling. ESLint uses the Next.js Core Web Vitals and TypeScript presets.
+- Tailwind CSS 4 handles styling. ESLint uses the Next.js Core Web Vitals and TypeScript presets, ESLint Stylistic and JSX accessibility rules. Stylelint and stylelint-order check CSS. Use a supported Node.js version for Stylelint 18 (22.22.2+, 24.15.0+ or 26+ within those release lines).
 - Jest runs tests in jsdom. React Testing Library exercises components and jest-dom provides DOM assertions.
 - Use pnpm for packages and scripts. Keep this file up to date whenever the project adopts a technology or changes its coding standards.
 
 ## Engineering standards
 
+- Whenever the developer explicitly corrects your work and the correction applies to future tasks, add or update a lint rule or regression test to catch the same mistake whenever it can be detected reliably.
 - Use named exports for shared components, functions, hooks, constants, types, interfaces and other reusable code. Keep implementation details private. Use a default export only when a framework or tool requires it, such as a Next.js page, layout or configuration entry point.
 - Alphabetise object keys, type and interface members, destructured properties, JSX props, HTML attributes and CSS properties by name within each block. Preserve meaningful order, including spreads, overrides, CSS fallbacks and shorthand dependencies. Keep CSS selectors and ordered data in their intended sequence.
 - In TypeScript and TSX, explicitly annotate variables (including objects and arrays), function and method parameters, return types, callbacks, component props and class fields. Use precise types such as `ReactElement`, `Metadata` and `void` where appropriate. Reuse existing types and avoid `any` or type assertions to bypass checks.
-- Use single quotes for JavaScript and TypeScript strings, including imports, configuration, tests and expressions inside JSX or TSX. Use template literals for interpolation or multiline strings. Double quotes are acceptable in HTML, JSX and TSX markup attributes, and CSS.
+- Use single quotes for JavaScript and TypeScript strings, including imports, configuration, tests and expressions inside JSX or TSX. Use template literals for interpolation or multiline strings. Double quotes are acceptable in HTML, JSX and TSX markup attributes, and CSS. Write straight apostrophes directly in JSX text, as in `What's next?`.
 - For UI work, consult the mockups, palette and design guide in `docs/private/design/` when available.
 - When EasyDayOut's guidance leaves an accessibility, design or styling decision unclear, use the sibling portfolio project at `../portfolio-v2.0/frontend/src/` as a reference when available.
 - Before proposing or editing code, read the current implementation and nearby UI, hooks, utilities and API patterns. For each ticket requirement, identify what needs to change and how to verify it.
@@ -73,10 +74,12 @@ All applicable criteria below must be satisfied before a task can be considered 
 - Confirm scripts in `package.json` before running them. For code changes, run the applicable checks with `pnpm run lint`, `pnpm run test` and `pnpm run build`. Use `pnpm run test:watch` for iterative Jest testing.
 - Match surrounding formatting and follow the repository's lint and formatting configuration. Check affected user journeys manually where needed.
 - Investigate failures enough to distinguish regressions from existing problems. Report what you ran, the results, skipped checks, limitations and unresolved failures. Say when no automated tests cover the change. Keep unrelated fixes out of scope.
-- Run `pnpm run lint` on the final changes and report the result. Lint must pass. Do not weaken or disable rules to obtain a passing result.
+- Run `pnpm run lint` on the final changes. It runs ESLint, Stylelint and the repository line-ending check. Report the result. Lint must pass without warnings. Do not weaken or disable rules to obtain a passing result.
+- ESLint checks named exports, explicit TypeScript annotations, alphabetical ordering, quotes, comments, common accessibility issues, Tailwind utilities and skipped or focused tests. Stylelint checks declaration and theme token order, colour usage, units, root sizing and outline removal. When available, the private palette is checked against the global theme. Browser and keyboard checks are still required for UI changes.
 
 ### Automated testing
 
+- Run `pnpm run test:lint` when changing lint rules or configuration. Add regression cases in `lint/checks.mjs` for both violations and permitted exceptions.
 - Review existing coverage against the acceptance criteria. Add or update focused unit tests for new or changed behaviour, likely edge cases and bug regressions where coverage is missing. Avoid duplicating tests or asserting implementation details.
 - When no new unit tests are needed, briefly explain why in the handoff. Existing coverage may be sufficient, or the change may be purely visual or documentation-only.
 - Run all relevant tests on the final implementation, including existing tests for affected callers and shared components. This applies even when no new tests are needed. Report the commands and results.
